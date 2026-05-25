@@ -1,5 +1,6 @@
 package com.github.josiasdev.loans.controller;
 
+import com.github.josiasdev.loans.domain.LoanNotAvailableException;
 import com.github.josiasdev.loans.dto.CustomerLoanRequest;
 import com.github.josiasdev.loans.dto.CustomerLoanResponse;
 import com.github.josiasdev.loans.service.LoanService;
@@ -18,7 +19,9 @@ public class LoanController {
     }
 
     @PostMapping(value = "/customer-loans")
-    public ResponseEntity<CustomerLoanResponse> customerLoans(@RequestBody CustomerLoanRequest loanRequest){
-        return ResponseEntity.ok(loanService.checkLoanAvailability(loanRequest));
+    public ResponseEntity<CustomerLoanResponse> customerLoans(@RequestBody CustomerLoanRequest loanRequest) throws LoanNotAvailableException {
+        var loanResponse = loanService.checkLoanAvailability(loanRequest);
+
+        return ResponseEntity.ok(loanResponse);
     }
 }
